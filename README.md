@@ -1,9 +1,9 @@
 # FieldStraw6D data-collection pipeline
 
-Scripts used to build the real-world portion of [FieldStraw6D](https://huggingface.co/datasets/WoojungSon/FieldStraw6D):
+Scripts used to build the real-world portion of the FieldStraw6D dataset:
 in-field video of a strawberry plant -> metrically-scaled 3D reconstruction ->
 manual 3D/2D annotation -> a per-plant dataset folder, in the exact schema
-published on HuggingFace.
+used by the released dataset.
 
 ## Requirements
 
