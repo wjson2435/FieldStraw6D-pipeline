@@ -2,6 +2,9 @@
 
 Implements just enough of the COLMAP binary format to read camera intrinsics
 and per-image poses -- no COLMAP/pycolmap installation required downstream.
+
+Adapted from COLMAP's read_write_model.py (BSD-3-Clause):
+https://github.com/colmap/colmap/blob/main/scripts/python/read_write_model.py
 """
 import struct
 import numpy as np
