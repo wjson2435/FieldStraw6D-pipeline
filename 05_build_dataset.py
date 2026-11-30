@@ -63,14 +63,16 @@ from scipy.spatial.transform import Rotation
 
 from utils.colmap_io import read_cameras_binary, read_images_binary, qvec2rotmat
 
-# Axis-swap fixed matrix mapping labelCloud's local box frame (x=length,
-# y=width, z=height) to the dataset's local frame (x=height, y=width,
-# z=length). Combined with a transpose, this exactly reproduces the
-# local_to_world_transform rotation already published in the dataset
-# (validated to <1e-15 max abs error across every sequence checked).
-_AXIS_SWAP = np.array([[0., 0., 1.],
-                        [0., 1., 0.],
-                        [1., 0., 0.]])
+# Fixed matrix mapping labelCloud's local box frame (x=length, y=width,
+# z=height) to the dataset's local frame (x=-height, y=width, z=length), so
+# the fruit's long axis is +z (toward the stem). The x row is negated so this
+# is a proper rotation (det = +1); a plain x<->z swap would be a reflection
+# (det = -1), which is what FieldStraw6D v1.0 contained. Combined with a
+# transpose, this reproduces the local_to_world_transform rotation of
+# FieldStraw6D v1.1 (v1.0 == v1.1 with row 0 of the rotation negated).
+_AXIS_SWAP = np.array([[0., 0., -1.],
+                        [0., 1.,  0.],
+                        [1., 0.,  0.]])
 
 # COLMAP (OpenCV) camera axes -> the dataset's camera axes (Y and Z flipped),
 # i.e. the standard OpenCV-camera -> OpenGL/USD-camera convention change.
